@@ -43,7 +43,7 @@ const readName = document.getElementById("readName");
 
 const count = document.getElementById("count");
 
-let memories = JSON.parse(localStorage.getItem("memories")) || [];
+let memories = [];
 
 
 // Display a memory on the tree
@@ -82,10 +82,28 @@ function showMemory(memory) {
 
 function loadMemories() {
 
-    ornaments.innerHTML = "";
+    onValue(memoriesRef, function(snapshot) {
 
-    memories.forEach(function(memory) {
-        showMemory(memory);
+        ornaments.innerHTML = "";
+
+        memories = [];
+
+        snapshot.forEach(function(childSnapshot) {
+
+            const memory = childSnapshot.val();
+
+            memories.push(memory);
+
+        });
+
+        memories.forEach(function(memory) {
+
+            showMemory(memory);
+
+        });
+
+        count.textContent = memories.length + " memories on the tree";
+
     });
 
 }
@@ -138,13 +156,23 @@ form.addEventListener("submit", function(event) {
 
         picture: selectedGift.value,
 
-        // Random position on the tree
-
         x: Math.random() * 65 + 17,
 
         y: Math.random() * 65 + 15
 
     };
+
+    // Save memory to Firebase
+
+    push(memoriesRef, memory);
+
+    // Reset form and close popup
+
+    form.reset();
+
+    writeBox.close();
+
+});
 
 
     // Save memory in the array
