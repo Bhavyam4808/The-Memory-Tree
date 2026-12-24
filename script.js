@@ -1,3 +1,12 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    push,
+    onValue
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyC3I7aWqemKSMrm3lImmhVS_19yS25qkX4",
   authDomain: "the-memory-tree-7d8bd.firebaseapp.com",
@@ -6,6 +15,11 @@ const firebaseConfig = {
   messagingSenderId: "183150000523",
   appId: "1:183150000523:web:7f565cf80dc4bd8794178e"
 };
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const memoriesRef = ref(db, "memories");
 
 const tree = document.getElementById("tree");
 const ornaments = document.getElementById("ornaments");
