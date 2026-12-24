@@ -10,6 +10,7 @@ import {
 const firebaseConfig = {
   apiKey: "AIzaSyC3I7aWqemKSMrm3lImmhVS_19yS25qkX4",
   authDomain: "the-memory-tree-7d8bd.firebaseapp.com",
+  databaseURL: "https://the-memory-tree-7d8bd-default-rtdb.firebaseio.com",
   projectId: "the-memory-tree-7d8bd",
   storageBucket: "the-memory-tree-7d8bd.firebasestorage.app",
   messagingSenderId: "183150000523",
