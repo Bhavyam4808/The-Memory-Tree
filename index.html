@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Too much nostalgia...</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Memory-Tree 🎄</h1>
+        <p>Welcome to the tree of memories..</p>
+    </header>
+
+    <main>
+
+        <section class="notebook">
+            <h2>Dear visitor,</h2>
+            <p>
+                Every ornament on this tree holds a memory.
+                Click on one and see what's inside!
+            </p>
+
+            <p class="small">Made with a little bit of nostalgia ♡</p>
+
+            <button id="addButton">+ Add a memory</button>
+        </section>
+
+        <section id="tree">
+            <img src="tree.png" id="treeImage" alt="Christmas tree">
+            <div id="ornaments"></div>
+        </section>
+
+        <section class="instructions">
+            <p id="hint">Click an ornament to open its memory.</p>
+            <p id="count">0 memories on the tree</p>
+        </section>
+
+    </main>
+
+
+    <dialog id="writeBox">
+
+        <form id="memoryForm">
+
+            <h2>A new memory ♡</h2>
+
+            <label for="nameInput">Your name</label>
+            <input type="text" id="nameInput"
+                maxlength="30" placeholder="Who are you?" required>
+
+            <label for="messageInput">Your memory</label>
+            <textarea id="messageInput"
+                maxlength="200" rows="4"
+                placeholder="Write something worth remembering..."
+                required></textarea>
+
+            <p>Choose your ornament:</p>
+
+            <div id="picker">
+
+                <label>
+                    <input type="radio" name="gift" value="gift1.png" checked>
+                    <img src="gift1.png" alt="Gift 1">
+                </label>
+
+                <label>
+                    <input type="radio" name="gift" value="gift2.png">
+                    <img src="gift2.png" alt="Gift 2">
+                </label>
+
+            </div>
+
+            <button type="submit">Hang it on the tree!</button>
+            <button type="button" id="cancelButton" class="outline">
+                Maybe later
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- Read memory popup -->
+
+    <dialog id="readBox">
+
+        <img id="readGift" src="" alt="Ornament">
+
+        <h2>A little memory ♡</h2>
+
+        <p id="readMessage"></p>
+
+        <p id="readName"></p>
+
+        <button id="closeButton">Close</button>
+
+    </dialog>
+
+
+    <footer>
+        <p>Some moments deserve a permanent place. ♡</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

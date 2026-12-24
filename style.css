@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&display=swap');
+
+* {
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:20px;
+    min-height:100vh;
+    background: black;
+    color: white;
+    font-family:'Goudy Bookletter 1911', serif;
+    text-align: center;
+}
+
+header{
+    margin-bottom:20px;
+}
+
+header h1{
+    color: #e6bd82;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+
+header p{
+    color: #d2c2a5;
+}
+
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:45px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+
+.notebook {
+    background: #fff0c2;
+    color: #362307;
+    width: 230px;
+    padding: 25px 20px;
+    text-align: left;
+    transform: rotate(-3deg);
+    box-shadow: 5px 8px 15px rgba(0,0,0,0.4);
+    border-left: 7px solid #976123;
+}
+
+.notebook h2 {
+    margin-top: 0;
+}
+
+.notebook p {
+    line-height: 1.6;
+}
+
+.notebook .small {
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 10px 17px;
+    border: none;
+    background: #a94c3d;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #80392e;
+    transform: translateY(-2px);
+}
+
+#tree {
+    position: relative;
+    width: 400px;
+    max-width: 85vw;
+}
+
+#treeImage {
+    width: 100%;
+    display: block;
+}
+
+#ornaments {
+    position: absolute;
+    inset: 0;
+}
+
+.ornament {
+    position: absolute;
+    width: 13%;
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.25s;
+    transform: translate(-50%, -50%);
+}
+
+.ornament:hover {
+    transform: translate(-50%, -50%) scale(1.25) rotate(8deg);
+    z-index: 2;
+}
+
+.instructions {
+    width: 100%;
+    color: #e6bd82;
+}
+
+#count {
+    font-size: 14px;
+    color: #c8b89d;
+}
+
+dialog {
+    border: 3px solid #a77a45;
+    border-radius: 12px;
+    background: #fff0c2;
+    color: #362307;
+    padding: 25px;
+    width: min(380px, 90vw);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,0.7);
+}
+
+dialog h2 {
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+input[type="text"], textarea {
+    padding: 10px;
+    border: 1px solid #b69b71;
+    border-radius: 5px;
+    background: #fffdf8;
+    font-family: inherit;
+    font-size: 15px;
+    width: 100%;
+}
+
+textarea {
+    resize: vertical;
+}
+
+#picker {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#picker label {
+    cursor: pointer;
+    text-align: center;
+}
+
+#picker img {
+    width: 42px;
+    display: block;
+    margin-top: 5px;
+}
+
+#picker input {
+    accent-color: #a94c3d;
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid #a94c3d;
+    color: #80392e;
+}
+
+.outline:hover {
+    color: white;
+}
+
+#readBox {
+    text-align: center;
+}
+
+#readGift {
+    width: 75px;
+}
+
+#readMessage {
+    line-height: 1.6;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+#readName {
+    font-style: italic;
+    color: #8d5737;
+}
+
+footer {
+    margin-top: 35px;
+    color: #a99a7e;
+    font-size: 14px;
+}
