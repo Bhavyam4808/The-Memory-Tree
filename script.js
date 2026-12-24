@@ -1,0 +1,148 @@
+
+const tree = document.getElementById("tree");
+const ornaments = document.getElementById("ornaments");
+
+const addButton = document.getElementById("addButton");
+const writeBox = document.getElementById("writeBox");
+const readBox = document.getElementById("readBox");
+
+const form = document.getElementById("memoryForm");
+
+const nameInput = document.getElementById("nameInput");
+const messageInput = document.getElementById("messageInput");
+
+const cancelButton = document.getElementById("cancelButton");
+const closeButton = document.getElementById("closeButton");
+
+const readGift = document.getElementById("readGift");
+const readMessage = document.getElementById("readMessage");
+const readName = document.getElementById("readName");
+
+const count = document.getElementById("count");
+
+let memories = JSON.parse(localStorage.getItem("memories")) || [];
+
+
+// Display a memory on the tree
+
+function showMemory(memory) {
+
+    const ornament = document.createElement("img");
+
+    ornament.src = memory.picture;
+    ornament.className = "ornament";
+    ornament.alt = "Memory ornament";
+
+    ornament.style.left = memory.x + "%";
+    ornament.style.top = memory.y + "%";
+
+    // Open memory when ornament is clicked
+
+    ornament.addEventListener("click", function() {
+
+        readGift.src = memory.picture;
+        readMessage.textContent = memory.message;
+        readName.textContent = "From " + memory.name;
+
+        readBox.showModal();
+
+    });
+
+    ornaments.appendChild(ornament);
+
+    count.textContent = memories.length + " memories on the tree";
+
+}
+
+
+// Show all saved memories when page loads
+
+function loadMemories() {
+
+    ornaments.innerHTML = "";
+
+    memories.forEach(function(memory) {
+        showMemory(memory);
+    });
+
+}
+
+loadMemories();
+
+
+// Open the form
+
+addButton.addEventListener("click", function() {
+
+    writeBox.showModal();
+
+});
+
+
+// Close the form
+
+cancelButton.addEventListener("click", function() {
+
+    writeBox.close();
+
+});
+
+
+// Close memory popup
+
+closeButton.addEventListener("click", function() {
+
+    readBox.close();
+
+});
+
+
+// Add a new memory
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const selectedGift = document.querySelector(
+        'input[name="gift"]:checked'
+    );
+
+    const memory = {
+
+        name: nameInput.value.trim(),
+
+        message: messageInput.value.trim(),
+
+        picture: selectedGift.value,
+
+        // Random position on the tree
+
+        x: Math.random() * 65 + 17,
+
+        y: Math.random() * 65 + 15
+
+    };
+
+
+    // Save memory in the array
+
+    memories.push(memory);
+
+    // Save updated array in LocalStorage
+
+    localStorage.setItem("memories", JSON.stringify(memories));
+
+
+    // Display the new ornament
+
+    loadMemories();
+
+
+    // Reset form and close popup
+
+    form.reset();
+
+    writeBox.close();
+
+});
+

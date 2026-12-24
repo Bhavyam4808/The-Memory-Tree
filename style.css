@@ -213,3 +213,24 @@ footer {
     color: #a99a7e;
     font-size: 14px;
 }
+
+@media(max-width:650px){
+
+    body{
+        padding:12px;
+    }
+    header h1{
+        font-size:1.8rem;
+    }
+    main{
+        fleax-direction: column;
+        gap:25px;
+    }
+    .notebook{
+        width: min(280px, 90%);
+        transform:rotate(-2deg);
+    }
+    #tree{
+        width:min(370px, 90vw);
+    }
+}
