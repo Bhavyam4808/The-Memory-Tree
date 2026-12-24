@@ -9,5 +9,7 @@ this is a website i have made by merging to tasks of advent, day5 and day7..
 I present you the tree of memories. where my friends and families can come and hang memories related to me,
 I'm going to treasure this project sooo muchh.
 
-i used html css and js, will connect this with firebase as well.
+I used html css and js, will connect this with firebase as well.
 
+My-net was a bit weak so the lookout got disconnected and i didnt notice thats why it shows really less time,
+but vs code somehow is close.
