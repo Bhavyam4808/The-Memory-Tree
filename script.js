@@ -7,14 +7,17 @@ import {
     onValue
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-database.js";
 
+
+// Firebase setup
+
 const firebaseConfig = {
-  apiKey: "AIzaSyC3I7aWqemKSMrm3lImmhVS_19yS25qkX4",
-  authDomain: "the-memory-tree-7d8bd.firebaseapp.com",
-  databaseURL: "https://the-memory-tree-7d8bd-default-rtdb.firebaseio.com",
-  projectId: "the-memory-tree-7d8bd",
-  storageBucket: "the-memory-tree-7d8bd.firebasestorage.app",
-  messagingSenderId: "183150000523",
-  appId: "1:183150000523:web:7f565cf80dc4bd8794178e"
+    apiKey: "AIzaSyC3I7aWqemKSMrm3lImmhVS_19yS25qkX4",
+    authDomain: "the-memory-tree-7d8bd.firebaseapp.com",
+    databaseURL: "https://the-memory-tree-7d8bd-default-rtdb.firebaseio.com",
+    projectId: "the-memory-tree-7d8bd",
+    storageBucket: "the-memory-tree-7d8bd.firebasestorage.app",
+    messagingSenderId: "183150000523",
+    appId: "1:183150000523:web:7f565cf80dc4bd8794178e"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -22,7 +25,9 @@ const db = getDatabase(app);
 
 const memoriesRef = ref(db, "memories");
 
-const tree = document.getElementById("tree");
+
+// HTML elements
+
 const ornaments = document.getElementById("ornaments");
 
 const addButton = document.getElementById("addButton");
@@ -73,19 +78,16 @@ function showMemory(memory) {
 
     ornaments.appendChild(ornament);
 
-    count.textContent = memories.length + " memories on the tree";
-
 }
 
 
-// Show all saved memories when page loads
+// Load memories from Firebase
 
 function loadMemories() {
 
     onValue(memoriesRef, function(snapshot) {
 
         ornaments.innerHTML = "";
-
         memories = [];
 
         snapshot.forEach(function(childSnapshot) {
@@ -103,6 +105,10 @@ function loadMemories() {
         });
 
         count.textContent = memories.length + " memories on the tree";
+
+    }, function(error) {
+
+        console.error("Firebase read error:", error);
 
     });
 
@@ -140,38 +146,54 @@ closeButton.addEventListener("click", function() {
 
 // Add a new memory
 
-    form.addEventListener("submit", function(event) {
+form.addEventListener("submit", async function(event) {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        const selectedGift = document.querySelector(
-            'input[name="gift"]:checked'
-        );
+    const selectedGift = document.querySelector(
+        'input[name="gift"]:checked'
+    );
 
-        const memory = {
+    if (!selectedGift) {
+        alert("Please choose an ornament!");
+        return;
+    }
 
-            name: nameInput.value.trim(),
+    const memory = {
 
-            message: messageInput.value.trim(),
+        name: nameInput.value.trim(),
 
-            picture: selectedGift.value,
+        message: messageInput.value.trim(),
 
-            x: Math.random() * 65 + 17,
+        picture: selectedGift.value,
 
-            y: Math.random() * 65 + 15
+        x: Math.random() * 65 + 17,
 
-        };
+        y: Math.random() * 65 + 15
+
+    };
+
+    try {
 
         // Save memory to Firebase
 
-        push(memoriesRef, memory)
-            .then(() => console.log("Memory saved!"))
-            .catch(error => console.error("Firebase write error:", error));
+        await push(memoriesRef, memory);
+
+        console.log("Memory saved!");
 
         // Reset form and close popup
 
         form.reset();
-
         writeBox.close();
 
-    });
+    }
+
+    catch(error) {
+
+        console.error("Firebase write error:", error);
+
+        alert("Couldn't save your memory. Please try again!");
+
+    }
+
+});
