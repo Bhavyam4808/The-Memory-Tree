@@ -140,59 +140,38 @@ closeButton.addEventListener("click", function() {
 
 // Add a new memory
 
-form.addEventListener("submit", function(event) {
+    form.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    const selectedGift = document.querySelector(
-        'input[name="gift"]:checked'
-    );
+        const selectedGift = document.querySelector(
+            'input[name="gift"]:checked'
+        );
 
-    const memory = {
+        const memory = {
 
-        name: nameInput.value.trim(),
+            name: nameInput.value.trim(),
 
-        message: messageInput.value.trim(),
+            message: messageInput.value.trim(),
 
-        picture: selectedGift.value,
+            picture: selectedGift.value,
 
-        x: Math.random() * 65 + 17,
+            x: Math.random() * 65 + 17,
 
-        y: Math.random() * 65 + 15
+            y: Math.random() * 65 + 15
 
-    };
+        };
 
-    // Save memory to Firebase
+        // Save memory to Firebase
 
-    push(memoriesRef, memory);
+        push(memoriesRef, memory)
+            .then(() => console.log("Memory saved!"))
+            .catch(error => console.error("Firebase write error:", error));
 
-    // Reset form and close popup
+        // Reset form and close popup
 
-    form.reset();
+        form.reset();
 
-    writeBox.close();
+        writeBox.close();
 
-});
-
-
-    // Save memory in the array
-
-    memories.push(memory);
-
-    // Save updated array in LocalStorage
-
-    localStorage.setItem("memories", JSON.stringify(memories));
-
-
-    // Display the new ornament
-
-    loadMemories();
-
-
-    // Reset form and close popup
-
-    form.reset();
-
-    writeBox.close();
-
-});
+    });
